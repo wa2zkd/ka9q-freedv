@@ -5,6 +5,26 @@ ka9q-radio IPv4 multicast streams, decodes up to eight configured channels, and
 serves receiver telemetry and 16 kHz mono PCM through HTTP. The test dashboard
 shows each receiver's lock, SNR, offsets, signal level, and RTP counters.
 
+## Install for ka9q-web
+
+On a Debian or Ubuntu ka9q-web 2.97.1 host, run:
+
+```sh
+git clone https://github.com/wa2zkd/ka9q-freedv.git && cd ka9q-freedv && ./install.sh
+```
+
+The installer handles build dependencies, installs and starts the service, and
+configures the standard enabled ka9q-web nginx site. It uses ka9q-web's radiod
+status name and the loopback interface by default. Specify `--radio hf.local
+--interface lo` to override those values on a fresh install. The installer
+tries ports 8098–8110 in order, or you can choose one with `--port 8099`.
+Use `--nginx-site /path/to/site.conf` for a different site with a `/freedv/`
+route, or `--no-nginx` to run the service on its own. Existing systemd settings
+in `/etc/ka9q-freedv.env` are preserved when you rerun the installer.
+
+Refresh ka9q-web and select **FreeDV**, then **Listen**. The decoder follows Main
+Tuning.
+
 ## Build
 
 On Debian or Ubuntu, use `build-essential cmake pkg-config git libevent-dev
