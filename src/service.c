@@ -213,7 +213,14 @@ static void start_tuner(struct channel *channel, const struct service_config *co
         "--samprate", "8000", "--encoding", "s16be", "--low", "300", "--high", "2700",
         "--destination", dest, "--lifetime", "400", NULL
     };
-    int error = posix_spawn(&channel->tuner, config->tune_program, NULL, NULL, args, environ);
+    char *const renew_args[] = {
+        (char *)config->tune_program, "--quiet", "--radio", (char *)config->dial_radio,
+        "--ssrc", ssrc, "--lifetime", "400", NULL
+    };
+    // Reloading the USB preset can overwrite the RTP type on a running channel.
+    const bool receiving = channel->received && now - channel->last_ms < IDLE_MS;
+    int error = posix_spawn(&channel->tuner, config->tune_program, NULL, NULL,
+                            receiving ? renew_args : args, environ);
     channel->tune_started_ms = now;
     if (error) {
         channel->tune_failed = true;
