@@ -1,0 +1,44 @@
+:root {
+    color-scheme: dark;
+    font: 16px/1.5 system-ui, sans-serif;
+    color: #ebf3f4;
+    background: #0e171c;
+    --muted: #a8bbc3;
+    --border: #344951;
+    --accent: #8be4c8;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 76rem; margin: auto; padding: clamp(1.1rem, 5vw, 4rem); }
+header, .channel-head, footer, .meter, .meter label {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+header { justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 1.3rem; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(1.8rem, 5vw, 3rem); letter-spacing: -0.045em; line-height: 1.1; }
+h2 { font-size: 1.3rem; overflow-wrap: anywhere; }
+.eyebrow { color: var(--accent); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; margin-bottom: 0.45rem; }
+.badge, .state { border-radius: 1rem; padding: 0.23rem 0.62rem; font-size: 0.82rem; white-space: nowrap; }
+.badge { border: 1px solid var(--border); color: var(--accent); }
+#connection { color: var(--muted); margin: 1.15rem 0; }
+#channels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: 1rem; }
+.channel { background: #17242a; border: 1px solid var(--border); border-radius: 0.9rem; padding: 1.2rem; min-width: 0; }
+.channel-head { justify-content: space-between; align-items: flex-start; }
+.state { background: #293d45; color: #edf2f4; }
+.state[data-state="sync"] { background: #20483e; color: #abf3d6; }
+.state[data-state="mistuned"] { background: #4b3926; color: #ffe0a8; }
+.source, dt, .transport, .meter, .audio-status { color: var(--muted); font-size: 0.84rem; }
+.source { margin-top: 0.25rem; overflow-wrap: anywhere; }
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin: 1.1rem 0; }
+.metrics div { border-top: 1px solid var(--border); padding-top: 0.6rem; }
+dd { margin: 0.18rem 0 0; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.meter label { flex: 1; }
+meter { flex: 1; min-width: 3rem; accent-color: var(--accent); }
+.level { min-width: 5.3rem; text-align: right; font-variant-numeric: tabular-nums; }
+.transport { margin: 0.65rem 0 1rem; }
+footer { border-top: 1px solid var(--border); padding-top: 0.85rem; }
+button { color: #0d2a25; background: var(--accent); font: inherit; font-weight: 700; border: 0; border-radius: 0.4rem; padding: 0.35rem 0.8rem; cursor: pointer; }
+button[aria-pressed="true"] { color: var(--accent); background: #273d41; }
+button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }

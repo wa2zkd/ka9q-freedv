@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ka9q FreeDV Receiver</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <main>
+        <header>
+            <div>
+                <p class="eyebrow">KA9Q RADIO</p>
+                <h1>FreeDV Receiver</h1>
+            </div>
+            <span class="badge">RADE V2</span>
+        </header>
+        <p id="connection" role="status">Connecting to the receiver…</p>
+        <section id="channels" aria-label="Receiver channels"></section>
+    </main>
+    <template id="channel">
+        <article class="channel">
+            <div class="channel-head">
+                <div>
+                    <h2 class="name"></h2>
+                    <p class="source"></p>
+                </div>
+                <span class="state"></span>
+            </div>
+            <dl class="metrics">
+                <div><dt>SNR</dt><dd class="snr"></dd></div>
+                <div><dt>Frequency offset</dt><dd class="offset"></dd></div>
+                <div><dt>Clock offset</dt><dd class="clock"></dd></div>
+            </dl>
+            <div class="meter">
+                <label>Input level <meter min="-70" max="0" value="-70"></meter></label>
+                <output class="level"></output>
+            </div>
+            <p class="transport"></p>
+            <footer>
+                <button type="button" aria-pressed="false">Listen</button>
+                <span class="audio-status" role="status"></span>
+            </footer>
+        </article>
+    </template>
+</body>
+</html>

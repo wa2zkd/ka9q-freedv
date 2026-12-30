@@ -1,0 +1,18 @@
+[Unit]
+Description=ka9q FreeDV RADE V2 receiver
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+DynamicUser=yes
+EnvironmentFile=/etc/ka9q-freedv.env
+ExecStart=/opt/ka9q-freedv/bin/ka9q-freedv serve $KA9Q_FREEDV_ARGS
+Restart=on-failure
+RestartSec=3s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target
